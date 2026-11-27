@@ -31,7 +31,7 @@ class LLMConfigError(Exception):
     """The chat model is not configured or its package is missing."""
 
 
-# ---------- Sessions (in memory) ----------
+# Sessions (in memory)
 
 
 @dataclass
@@ -95,7 +95,7 @@ def add_message(session: PageSession, role: str, content: str) -> None:
     session.history = session.history[-MAX_HISTORY_MESSAGES:]
 
 
-# ---------- LLM ----------
+# LLM 
 
 REWRITE_PROMPT = ChatPromptTemplate.from_messages(
     [
@@ -191,7 +191,7 @@ def build_citations(documents: list[Document]) -> list[dict]:
     ]
 
 
-# ---------- Question-answer flow ----------
+# Question-answer flow
 
 
 async def stream_answer_question(
